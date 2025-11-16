@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Profile Web Page - Basic HTML Structure">
+    <title>My Personal Profile</title>
+
+    <!-- INTERNAL CSS -->
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: #333;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color: white;
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 40px;
+            background: #e7e7e7;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 35px;
+        }
+
+        /* Profile Section */
+        section img {
+            display: block;
+            margin: 20px auto;
+            border-radius: 50%;
+            border: 3px solid #444;
+            width: 180px;
+            height: 180px;
+        }
+
+        article {
+            text-align: center;
+            padding: 20px;
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            border-radius: 10px;
+        }
+
+        /* Education Section */
+        section h2 {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: white;
+            padding: 30px;
+            margin-top: 50px;
+            text-align: center;
+            width: 100%;
+            display: block;
+            clear: both;
+        }
+
+        footer a {
+            color: #4ea3ff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            table {
+                width: 100%;
+            }
+
+            article {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h2>My Profile</h2>
+        <div>
+            <a href="#about">About</a>
+            <a href="#edu">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header>
+        <h1>My Personal Profile</h1>
+    </header>
+
+    <!-- Profile Section -->
+    <section id="about">
+        <img src="mudassar.jpeg" alt="My Profile Picture">
+
+        <article>
+            <h2>About Me</h2>
+            <p>
+                Hello! I am Mudassar. I am currently pursuing MCA and I am passionate about technology,
+                web development, and learning new skills to grow in the IT field.
+            </p>
+        </article>
+    </section>
+
+    <!-- Education Section -->
+    <section id="edu">
+        <h2>Educational Qualifications</h2>
+
+        <table>
+            <tr>
+                <th>Qualification</th>
+                <th>Institution</th>
+                <th>Year</th>
+            </tr>
+            <tr>
+                <td>10th</td>
+                <td>Government College, Pilibhit</td>
+                <td>2019</td>
+            </tr>
+            <tr>
+                <td>12th</td>
+                <td>Government College, Pilibhit</td>
+                <td>2021</td>
+            </tr>
+            <tr>
+                <td>Bachelor's Degree</td>
+                <td>IGNOU, New Delhi</td>
+                <td>2024</td>
+            </tr>
+            <tr>
+                <td>MCA (Pursuing)</td>
+                <td>KIET Group of Institutions</td>
+                <td>2025</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Footer / Contact Section -->
+    <footer id="contact">
+        <h2>Contact Details</h2>
+        <p>Email: <a href="mailto:mq.mudassar@gmail.com">mq.mudassar@gmail.com</a></p>
+        <p>Phone: +91 8057301112</p>
+        <p>LinkedIn: <a href="https://www.linkedin.com/in/mudassar-qureshi">Click Here</a></p>
+        <p>GitHub: <a href="https://www.github.com/mudassar-quraishi">Click Here</a></p>
+    </footer>
+
+</body>
+
+</html>

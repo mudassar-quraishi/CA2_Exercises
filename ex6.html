@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Interest Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+            margin: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        #result {
+            font-size: 22px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Simple Interest Calculator</h1>
+
+    <input type="number" id="principal" placeholder="Principal Amount"><br>
+    <input type="number" id="rate" placeholder="Rate (%)"><br>
+    <input type="number" id="time" placeholder="Time (years)"><br>
+
+    <button id="calcBtn">Calculate Interest</button>
+
+    <p id="result">Interest: </p>
+
+    <script type="module">
+
+        const calculateInterest = (p, r, t) => (p * r * t) / 100;
+
+        const displayResult = (interest) => {
+            document.getElementById("result").textContent = `Interest: ₹${interest}`;
+        };
+
+        document.getElementById("calcBtn").addEventListener("click", () => {
+
+            const p = Number(document.getElementById("principal").value);
+            const r = Number(document.getElementById("rate").value);
+            const t = Number(document.getElementById("time").value);
+
+            const interest = calculateInterest(p, r, t);
+
+            displayResult(interest);
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
+            transition: background 0.4s ease;
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        #colorName {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 18px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript Color Changer</h1>
+
+    <button id="changeBtn">Change Background Color</button>
+
+    <p id="colorName">Current Color: White</p>
+
+    <script>
+        
+        const colors = ["red", "green", "blue", "orange", "purple", "yellow", "pink", "cyan", "teal"];
+        let index = 0;  
+
+        document.getElementById("changeBtn").addEventListener("click", function () {
+            
+        
+            document.body.style.backgroundColor = colors[index];
+
+            document.getElementById("colorName").textContent = "Current Color: " + colors[index];
+
+            
+            index++;
+
+            if (index === colors.length) {
+                index = 0;
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            padding: 40px;
+        }
+
+        .container {
+            width: 350px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            margin-bottom: 5px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #333;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="container">
+        <h2>User Registration</h2>
+
+        <form id="regForm">
+
+            <!-- Name -->
+            <label>Name:</label>
+            <input type="text" id="name">
+            <p class="error" id="nameError"></p>
+
+            <!-- Email -->
+            <label>Email:</label>
+            <input type="text" id="email">
+            <p class="error" id="emailError"></p>
+
+            <!-- Password -->
+            <label>Password:</label>
+            <input type="password" id="password">
+            <p class="error" id="passwordError"></p>
+
+            <!-- Confirm Password -->
+            <label>Confirm Password:</label>
+            <input type="password" id="confirmPass">
+            <p class="error" id="confirmError"></p>
+
+            <button type="submit">Register</button>
+        </form>
+
+        <p class="success" id="successMsg"></p>
+    </div>
+
+    <script>
+        // Form submit event
+        document.getElementById("regForm").addEventListener("submit", function (event) {
+            event.preventDefault(); // stop page reload
+
+            // Clear previous messages
+            document.getElementById("nameError").textContent = "";
+            document.getElementById("emailError").textContent = "";
+            document.getElementById("passwordError").textContent = "";
+            document.getElementById("confirmError").textContent = "";
+            document.getElementById("successMsg").textContent = "";
+
+            // Get input values
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const confirmPassword = document.getElementById("confirmPass").value.trim();
+
+            let isValid = true;
+
+            // Name validation
+            if (name === "") {
+                document.getElementById("nameError").textContent = "Name is required";
+                isValid = false;
+            }
+
+            // Email validation (simple regex)
+            const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+            if (email === "") {
+                document.getElementById("emailError").textContent = "Email is required";
+                isValid = false;
+            } else if (!emailPattern.test(email)) {
+                document.getElementById("emailError").textContent = "Enter a valid email";
+                isValid = false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                document.getElementById("passwordError").textContent = "Password must be at least 6 characters";
+                isValid = false;
+            }
+
+            // Confirm password validation
+            if (confirmPassword !== password) {
+                document.getElementById("confirmError").textContent = "Passwords do not match";
+                isValid = false;
+            }
+
+            // Successful submission
+            if (isValid) {
+                document.getElementById("successMsg").textContent = "Registration Successful!";
+                document.getElementById("regForm").reset();
+            }
+        });
+    </script>
+
+</body>
+</html>
